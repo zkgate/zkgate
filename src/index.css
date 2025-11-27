@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+.window-frame {
+  background: #0000000d;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(77, 225, 147, 0.4);
+  box-shadow: 0 0 25px #00000080;
+  overflow: hidden;
+}
+
+.title-bar {
+  background: #0000004d;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(77, 225, 147, 0.4);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0003;
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #9ade8b66;
+  border-radius: 4px;
+  border: 1px solid rgba(154, 222, 139, 0.2);
+  box-shadow: 0 0 6px #9ade8b4d;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #9ade8b99;
+  box-shadow: 0 0 10px #9ade8b80;
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background: #9ade8bcc;
+  box-shadow: 0 0 12px #9ade8bb3;
+}
+
+@layer base {
+  :root {
+    /* ZKGate Web3 Color System */
+    --background: 240 25% 4%;
+    --foreground: 0 0% 100%;
+
+    --card: 240 20% 8%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 240 20% 8%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Primary Teal */
+    --primary: 162 100% 55%;
+    --primary-foreground: 240 25% 4%;
+
+    /* Secondary Silver */
+    --secondary: 0 0% 75%;
+    --secondary-foreground: 240 25% 4%;
+
+    --muted: 240 15% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 162 100% 55%;
+    --accent-foreground: 240 25% 4%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 20% 20%;
+    --input: 240 20% 15%;
+    --ring: 162 100% 55%;
+
+    --radius: 0.75rem;
+
+    /* Custom ZKGate tokens */
+    --teal-glow: 162 100% 55%;
+    --teal-bright: 163 100% 60%;
+    --navy-dark: 240 25% 4%;
+    --navy-card: 240 20% 8%;
+    --silver: 0 0% 75%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(162 100% 55%),
+      hsl(163 100% 60%)
+    );
+    --gradient-glow: linear-gradient(
+      90deg,
+      hsl(162 100% 55% / 0.3),
+      hsl(163 100% 60% / 0.3)
+    );
+
+    /* Glass effect */
+    --glass-bg: 240 20% 8% / 0.4;
+    --glass-border: 162 100% 55% / 0.3;
+
+    /* Shadows */
+    --shadow-teal: 0 0 40px hsl(162 100% 55% / 0.4);
+    --shadow-glow: 0 0 60px hsl(162 100% 55% / 0.6);
+  }
+}
+
+@layer utilities {
+  /* Glass morphism effect */
+  .glass-card {
+    @apply bg-card/40 backdrop-blur-xl border border-teal-glow/30 rounded-lg;
+  }
+
+  /* Neon glow effects */
+  .neon-border {
+    @apply border-2 border-teal-glow/50;
+    box-shadow: 0 0 20px hsl(var(--teal-glow) / 0.3),
+      inset 0 0 20px hsl(var(--teal-glow) / 0.1);
+  }
+
+  .neon-text {
+    text-shadow: 0 0 20px hsl(var(--teal-glow) / 0.8),
+      0 0 40px hsl(var(--teal-glow) / 0.4);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 30px hsl(var(--teal-glow) / 0.5),
+      0 0 60px hsl(var(--teal-glow) / 0.3);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      hsl(162 100% 55%),
+      hsl(163 100% 60%)
+    );
+  }
+
+  /* Particle grid background */
+  .particle-grid {
+    background-image: linear-gradient(
+        hsl(162 100% 55% / 0.1) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, hsl(162 100% 55% / 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
